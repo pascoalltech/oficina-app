@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://api.github.com; base-uri 'none'; form-action 'none'">
+<meta name="theme-color" content="#16201d">
+<meta name="robots" content="noindex">
+<title>Oficina 3D</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icone-192.png">
+<link rel="apple-touch-icon" href="icone-192.png">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header>
+  <h1>Oficina 3D</h1>
+  <button id="estado" type="button" aria-live="polite"></button>
+</header>
+<nav role="tablist">
+  <button role="tab" data-aba="filamento">Filamentos</button>
+  <button role="tab" data-aba="material">Produtos</button>
+  <button role="tab" data-aba="gasto">Gastos</button>
+</nav>
+<main>
+  <input id="busca" type="search" placeholder="Procurar" aria-label="Procurar">
+  <section id="mes" hidden>
+    <div class="troca"><button type="button" id="mes-antes" aria-label="Mês anterior">‹</button><strong id="mes-nome"></strong><button type="button" id="mes-depois" aria-label="Próximo mês">›</button></div>
+    <p id="mes-total"></p><p id="mes-ano"></p><dl id="mes-cat"></dl>
+  </section>
+  <div id="lista"></div>
+</main>
+<button id="novo" type="button">Cadastrar</button>
+<dialog id="ficha"><form method="dialog" novalidate>
+  <h2 id="ficha-titulo"></h2>
+  <div id="campos"></div>
+  <p id="ficha-erro" class="erro" role="alert"></p>
+  <div class="acoes"><button type="button" id="apagar" class="perigo">Apagar</button><button type="button" class="fechar">Cancelar</button><button type="submit" class="forte">Salvar</button></div>
+</form></dialog>
+<dialog id="conexao"><form method="dialog" novalidate>
+  <h2>Envio para o computador</h2>
+  <p id="con-estado"></p>
+  <label>Conta e projeto no GitHub<input id="con-repo" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="conta/projeto"></label>
+  <label>Chave de acesso<input id="con-chave" type="password" autocomplete="off" placeholder="Cole a chave aqui"></label>
+  <p class="dica">A chave fica só neste celular. Não mande para ninguém, nem no chat.</p>
+  <p id="con-erro" class="erro" role="alert"></p>
+  <div class="acoes"><button type="button" id="copia">Salvar cópia</button><button type="button" class="fechar">Fechar</button><button type="submit" class="forte">Conectar e enviar</button></div>
+</form></dialog>
+<script src="app.js"></script>
+</body>
+</html>
